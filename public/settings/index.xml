@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>设定 on Das Feuer Erhebt - 烈焰升腾</title>
+    <link>//localhost:1313/das.feuer.erhebt/settings/</link>
+    <description>Recent content in 设定 on Das Feuer Erhebt - 烈焰升腾</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Tue, 10 Feb 2026 22:45:35 +0800</lastBuildDate>
+    <atom:link href="//localhost:1313/das.feuer.erhebt/settings/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>屋久真纪</title>
+      <link>//localhost:1313/das.feuer.erhebt/settings/characters/yaku-makki/</link>
+      <pubDate>Tue, 10 Feb 2026 22:45:35 +0800</pubDate>
+      <guid>//localhost:1313/das.feuer.erhebt/settings/characters/yaku-makki/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>莉泽罗忒·薇露库麦丝塔</title>
+      <link>//localhost:1313/das.feuer.erhebt/settings/characters/lieselotte-werkmeister/</link>
+      <pubDate>Tue, 10 Feb 2026 21:13:47 +0800</pubDate>
+      <guid>//localhost:1313/das.feuer.erhebt/settings/characters/lieselotte-werkmeister/</guid>
+      <description>&lt;h1 id=&#34;莉泽罗忒薇露库麦丝塔&#34;&gt;莉泽罗忒·薇露库麦丝塔&lt;/h1&gt;&#xA;&lt;p&gt;莉泽罗忒·薇露库麦丝塔（德语：Liselotte Weilkuemst；2004年3月17日出生于巴伐利亚慕尼黑）&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

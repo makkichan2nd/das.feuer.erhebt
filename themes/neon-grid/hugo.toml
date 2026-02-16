@@ -1,0 +1,60 @@
+# Neon Grid Theme Configuration
+
+[params]
+  # Theme colors
+  [params.colors]
+    background = "#000000"
+    deepPurple = "#2d1b4e"
+    neonRed = "#ff0040"
+    neonBlue = "#00d4ff"
+    text = "#e0e0e0"
+    textMuted = "#888888"
+    cardBackground = "rgba(20, 10, 30, 0.85)"
+    border = "rgba(0, 212, 255, 0.3)"
+
+  # Grid earth settings
+  [params.gridEarth]
+    enabled = true
+    rotationSpeed = 0.5
+    gridColor = "rgba(0, 212, 255, 0.4)"
+    glowColor = "rgba(45, 27, 78, 0.8)"
+    particleCount = 100
+
+  # CRT Effect settings
+  [params.crt]
+    enabled = true
+    scanlineColor = "rgba(0, 0, 0, 0.5)"
+    scanlineSize = "2px"
+    flickerOpacity = 0.03
+    vignetteColor = "rgba(0, 0, 0, 0.4)"
+    syncBarEnabled = true
+    chromaticAberration = true
+
+  # Navigation
+  [params.nav]
+    logo = "Das Feuer Erhebt"
+    showSearch = true
+
+  # Footer
+  [params.footer]
+    copyright = "© 2024 Das Feuer Erhebt"
+    showSocial = true
+
+# Menu configuration
+[menu]
+  [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "Main Book"
+    url = "/mainbook/"
+    weight = 2
+  [[menu.main]]
+    name = "Settings"
+    url = "/settings/"
+    weight = 3
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 4

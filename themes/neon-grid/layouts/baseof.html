@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+    {{ partial "head.html" . }}
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="{{ "Crossing-the-Styx.mp3" | relURL }}" type="audio/mpeg">
+    </audio>
+    
+    <!-- Music Control Button -->
+    <button id="musicToggle" class="music-btn" title="播放/暂停背景音乐">
+        <span class="music-icon">♪</span>
+    </button>
+
+    <!-- CRT Effects -->
+    <div class="crt-sync-bar"></div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper crt-screen">
+        {{ partial "header.html" . }}
+        
+        <main class="main-content">
+            {{ block "main" . }}{{ end }}
+        </main>
+        
+        {{ partial "footer.html" . }}
+    </div>
+
+    {{ partial "scripts.html" . }}
+</body>
+</html>

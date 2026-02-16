@@ -1,0 +1,45 @@
+{{ define "main" }}
+<article class="page">
+    <header class="page-header">
+        <nav class="breadcrumb">
+            <a href="/" class="breadcrumb-item">Home</a>
+            {{ with .Parent }}
+            <span class="breadcrumb-separator">/</span>
+            <a href="{{ .RelPermalink }}" class="breadcrumb-item">{{ .Title }}</a>
+            {{ end }}
+            {{ if not .IsHome }}
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-item current">{{ .Title }}</span>
+            {{ end }}
+        </nav>
+        
+        <h1 class="page-title">
+            <span class="neon-red">{{ .Title }}</span>
+        </h1>
+        
+        {{ with .Params.date }}
+        <div class="page-meta">
+            <time datetime="{{ . | time.Format "2006-01-02" }}">
+                {{ . | time.Format "January 2, 2006" }}
+            </time>
+        </div>
+        {{ end }}
+    </header>
+
+    <div class="page-content">
+        {{ .Content }}
+    </div>
+
+    {{ with .Params.tags }}
+    <footer class="page-footer">
+        <div class="tags">
+            {{ range . }}
+            <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}" class="tag">
+                <span class="tag-text">#{{ . }}</span>
+            </a>
+            {{ end }}
+        </div>
+    </footer>
+    {{ end }}
+</article>
+{{ end }}

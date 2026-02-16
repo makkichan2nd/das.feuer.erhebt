@@ -1,0 +1,45 @@
+baseURL = 'https:/das.feuer.erhebt/'
+languageCode = 'zh-cn'
+title = 'Das Feuer Erhebt - 烈焰升腾'
+theme = 'neon-grid'
+
+sectionPagesMenu = 'main'
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+  [menu]
+  [[menu.main]]
+    identifier = "home"
+    name = "首页"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    identifier = "mainbook"
+    name = "正文"
+    url = "/mainbook/"
+    weight = 2
+  [[menu.main]]
+    identifier = "settings"
+    name = "设定"
+    url = "/settings/"
+    weight = 3
+  [[menu.main]]
+    identifier = "tags"
+    name = "标签"
+    url = "/tags/"
+    weight = 4
+  [[menu.main]]
+    identifier = "about"
+    name = "关于"
+    url = "/about/"
+    weight = 5
+
+[params]
+  author = "Das  Feuer Erhebt"
+  description = "烈焰升騰，燃尽柴薪。持續了80年的全球和平此刻搖搖欲墜，各大洲的戰爭將帶來一個新世界，一個誕生於烈火，鑄於數百萬人鮮血中的新秩序。燃起火焰，乃是世间之真理。"
+  enableEmoji = true
+  menu_item_separator = " | "
+  showReadingTime = true
+  showWordCount = true
+  enableGitInfo = true

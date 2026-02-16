@@ -1,0 +1,60 @@
+{{ define "main" }}
+<section class="section-page">
+    <header class="section-header">
+        <nav class="breadcrumb">
+            <a href="/" class="breadcrumb-item">Home</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-item current">{{ .Title }}</span>
+        </nav>
+        
+        <h1 class="section-title">
+            <span class="neon-blue">{{ .Title }}</span>
+        </h1>
+        
+        {{ with .Content }}
+        <div class="section-description">
+            {{ . }}
+        </div>
+        {{ end }}
+    </header>
+
+    <div class="section-grid">
+        {{ range .Pages }}
+        <article class="card">
+            <a href="{{ .RelPermalink }}" class="card-link">
+                <div class="card-content">
+                    <h2 class="card-title">
+                        <span class="neon-red">{{ .Title }}</span>
+                    </h2>
+                    <div class="card-meta">
+                        {{ with .ReadingTime }}
+                        <span class="meta-item">
+                            <span class="meta-icon">📖</span>
+                            <span>{{ . }} min read</span>
+                        </span>
+                        {{ end }}
+                        {{ with .WordCount }}
+                        <span class="meta-item">
+                            <span class="meta-icon">📝</span>
+                            <span>{{ . }} words</span>
+                        </span>
+                        {{ end }}
+                        {{ with .Lastmod }}
+                        <span class="meta-item">
+                            <span class="meta-icon">📅</span>
+                            <time datetime="{{ . | time.Format "2006-01-02" }}">
+                                {{ . | time.Format "2006-01-02" }}
+                            </time>
+                        </span>
+                        {{ end }}
+                    </div>
+                </div>
+                <div class="card-indicator"></div>
+            </a>
+        </article>
+        {{ end }}
+    </div>
+
+    {{ template "_internal/pagination.html" . }}
+</section>
+{{ end }}

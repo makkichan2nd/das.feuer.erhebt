@@ -1,0 +1,26 @@
+<header class="site-header">
+    <div class="header-container">
+        <a href="/" class="site-logo">
+            <span class="logo-text neon-red">{{ .Site.Title }}</span>
+        </a>
+        
+        {{ if .Site.Menus.main }}
+        <nav class="site-nav">
+            <ul class="site-nav-list">
+                {{ range .Site.Menus.main }}
+                <li class="site-nav-item">
+                    <a href="{{ .URL }}" class="site-nav-link {{ if $.IsMenuCurrent "main" . }}active{{ end }}">
+                        <span class="nav-text">{{ .Name }}</span>
+                        <span class="nav-indicator"></span>
+                    </a>
+                </li>
+                {{ end }}
+            </ul>
+        </nav>
+        {{ end }}
+        
+        <button class="mobile-menu-toggle" aria-label="Toggle menu">
+            <span class="hamburger"></span>
+        </button>
+    </div>
+</header>

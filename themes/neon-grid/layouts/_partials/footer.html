@@ -1,0 +1,31 @@
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-title neon-blue">{{ .Site.Title }}</h3>
+                {{ with .Site.Params.description }}
+                <p class="footer-description">{{ . }}</p>
+                {{ end }}
+            </div>
+            
+            {{ if .Site.Menus.main }}
+            <div class="footer-section">
+                <h4 class="footer-heading">Navigation</h4>
+                <ul class="footer-links">
+                    {{ range .Site.Menus.main }}
+                    <li>
+                        <a href="{{ .URL }}" class="footer-link">{{ .Name }}</a>
+                    </li>
+                    {{ end }}
+                </ul>
+            </div>
+            {{ end }}
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="footer-copyright">
+                {{ with .Site.Params.footer.copyright }}{{ . }}{{ else }}© {{ now.Year }} {{ .Site.Title }}{{ end }}
+            </p>
+        </div>
+    </div>
+</footer>

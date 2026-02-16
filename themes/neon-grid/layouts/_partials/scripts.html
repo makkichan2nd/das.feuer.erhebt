@@ -1,0 +1,141 @@
+<script>
+    // Theme configuration
+    window.themeConfig = {
+        colors: {
+            background: '{{ .Site.Params.colors.background | default "#000000" }}',
+            deepPurple: '{{ .Site.Params.colors.deepPurple | default "#2d1b4e" }}',
+            neonRed: '{{ .Site.Params.colors.neonRed | default "#ff0040" }}',
+            neonBlue: '{{ .Site.Params.colors.neonBlue | default "#00d4ff" }}',
+            gridColor: '{{ .Site.Params.colors.gridColor | default "rgba(0, 212, 255, 0.4)" }}',
+            glowColor: '{{ .Site.Params.colors.glowColor | default "rgba(45, 27, 78, 0.8)" }}'
+        },
+        gridEarth: {
+            enabled: {{ .Site.Params.gridEarth.enabled | default true }},
+            rotationSpeed: {{ .Site.Params.gridEarth.rotationSpeed | default 0.5 }},
+            particleCount: {{ .Site.Params.gridEarth.particleCount | default 100 }}
+        }
+    };
+
+    // Sound Effects Manager
+    var SoundManager = {
+        sounds: {},
+        initialized: false,
+        
+        init: function() {
+            if (this.initialized) return;
+            
+            // Create audio elements for sound effects
+            this.sounds = {
+                click: new Audio('{{ "click_default.wav" | relURL }}'),
+                scroll: new Audio('{{ "click_scroll.wav" | relURL }}'),
+                pause: new Audio('{{ "ui_pause_button_01.wav" | relURL }}')
+            };
+            
+            // Set volumes
+            this.sounds.click.volume = 0.5;
+            this.sounds.scroll.volume = 0.3;
+            this.sounds.pause.volume = 0.5;
+            
+            this.initialized = true;
+            console.log('SoundManager initialized');
+        },
+        
+        play: function(soundName) {
+            if (!this.initialized) {
+                this.init();
+            }
+            
+            var sound = this.sounds[soundName];
+            if (sound) {
+                sound.currentTime = 0;
+                sound.play().then(function() {
+                    console.log('Playing sound:', soundName);
+                }).catch(function(e) {
+                    console.log('Sound play failed:', soundName, e);
+                });
+            } else {
+                console.log('Sound not found:', soundName);
+            }
+        }
+    };
+
+    // Background Music Control
+    document.addEventListener('DOMContentLoaded', function() {
+        var bgMusic = document.getElementById('bgMusic');
+        var musicToggle = document.getElementById('musicToggle');
+        var isPlaying = false;
+        var soundInitialized = false;
+
+        // Set initial volume
+        bgMusic.volume = 0.75;
+
+        // Check if music was playing before (using localStorage)
+        if (localStorage.getItem('musicPlaying') === 'true') {
+            bgMusic.play().then(function() {
+                isPlaying = true;
+                musicToggle.classList.add('playing');
+            }).catch(function(e) {
+                console.log('Auto-play prevented:', e);
+            });
+        }
+
+        // Toggle music on button click
+        musicToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            SoundManager.play('pause');
+            
+            if (isPlaying) {
+                bgMusic.pause();
+                musicToggle.classList.remove('playing');
+                localStorage.setItem('musicPlaying', 'false');
+            } else {
+                bgMusic.play().then(function() {
+                    musicToggle.classList.add('playing');
+                    localStorage.setItem('musicPlaying', 'true');
+                }).catch(function(e) {
+                    console.log('Playback failed:', e);
+                });
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Initialize sound manager on first user interaction
+        document.addEventListener('click', function initOnFirstClick() {
+            if (!soundInitialized) {
+                soundInitialized = true;
+                SoundManager.init();
+            }
+        }, { once: true });
+
+        // Click sound for links and buttons
+        document.addEventListener('click', function(e) {
+            var target = e.target;
+            var isClickable = target.tagName === 'A' || 
+                             target.tagName === 'BUTTON' || 
+                             target.closest('a') || 
+                             target.closest('button') ||
+                             target.classList.contains('list-item');
+            
+            if (isClickable && !target.closest('#musicToggle') && soundInitialized) {
+                SoundManager.play('click');
+            }
+        });
+
+        // Scroll sound (throttled)
+        var lastScrollTop = 0;
+        var scrollThrottle = false;
+        window.addEventListener('scroll', function() {
+            if (!soundInitialized || scrollThrottle) return;
+            
+            var st = window.pageYOffset || document.documentElement.scrollTop;
+            if (Math.abs(st - lastScrollTop) > 150) {
+                lastScrollTop = st;
+                scrollThrottle = true;
+                SoundManager.play('scroll');
+                setTimeout(function() {
+                    scrollThrottle = false;
+                }, 200);
+            }
+        }, { passive: true });
+    });
+</script>

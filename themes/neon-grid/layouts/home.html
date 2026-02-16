@@ -1,0 +1,56 @@
+{{ define "main" }}
+<div class="home-container">
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="neon-red">{{ .Site.Title }}</span>
+            </h1>
+            {{ with .Site.Params.description }}
+            <p class="hero-subtitle">{{ . }}</p>
+            {{ end }}
+            {{ with .Content }}
+            <div class="hero-description">
+                {{ . }}
+            </div>
+            {{ end }}
+        </div>
+    </section>
+
+    {{ if .Site.Menus.main }}
+    <nav class="main-nav">
+        <ul class="nav-list">
+            {{ range .Site.Menus.main }}
+            <li class="nav-item">
+                <a href="{{ .URL }}" class="nav-link {{ if $.IsMenuCurrent "main" . }}active{{ end }}">
+                    <span class="nav-text">{{ .Name }}</span>
+                    <span class="nav-indicator"></span>
+                </a>
+            </li>
+            {{ end }}
+        </ul>
+    </nav>
+    {{ end }}
+
+    {{ $sections := slice "mainbook" "settings" }}
+    {{ range $sections }}
+    {{ with $.Site.GetPage (printf "/%s" .) }}
+    <section class="section-preview">
+        <h2 class="section-title">
+            <span class="neon-blue">{{ .Title }}</span>
+        </h2>
+        <div class="section-content">
+            {{ with .Content }}
+            <div class="section-description">{{ . }}</div>
+            {{ end }}
+            <a href="{{ .RelPermalink }}" class="section-link">
+                <span>Explore</span>
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+    {{ end }}
+    {{ end }}
+</div>
+{{ end }}

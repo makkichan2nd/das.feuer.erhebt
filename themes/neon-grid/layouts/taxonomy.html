@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section class="taxonomy-page">
+    <header class="taxonomy-header">
+        <nav class="breadcrumb">
+            <a href="/" class="breadcrumb-item">Home</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-item current">{{ .Title }}</span>
+        </nav>
+        
+        <h1 class="taxonomy-title">
+            <span class="neon-blue">{{ .Title }}</span>
+        </h1>
+    </header>
+
+    <div class="taxonomy-list">
+        {{ range .Pages }}
+        <a href="{{ .RelPermalink }}" class="taxonomy-item">
+            <span class="taxonomy-name">{{ .Title }}</span>
+            <span class="taxonomy-count">{{ len .Pages }}</span>
+        </a>
+        {{ end }}
+    </div>
+</section>
+{{ end }}
